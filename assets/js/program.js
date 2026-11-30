@@ -1,4 +1,4 @@
-/* BEAC 2027 — renders presenters (past + 2027) and the agenda from data.js */
+﻿/* BEAC 2027 â€” renders presenters (past + 2027) and the agenda from data.js */
 (function(){
 'use strict';
 var $=function(s,c){return (c||document).querySelector(s)};
@@ -123,7 +123,7 @@ function apply(){
 $$('button',chips).forEach(function(b){b.addEventListener('click',function(){cur=b.getAttribute('data-w');$$('button',chips).forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});apply()})});
 $('#fc-q').addEventListener('input',apply);apply();
 var DOCS=[['BEAC-2027-Sponsorship-Prospectus','Sponsorship prospectus','Levels, benefits and how sponsoring works. Forward it inside your organization.'],['BEAC-2027-Call-for-Presenters','Call for presenters flyer','One page: what we look for, how to submit, what is provided.'],['BEAC-2027-Supervisor-Letter-and-Cost-Worksheet','Supervisor letter and cost worksheet','A letter to get approval, plus the numbers your business office needs.'],['BEAC-2027-Know-Before-You-Go','Know before you go','One-page attendee checklist for conference week.'],['BEAC-2027-Exhibitor-Guide','Exhibitor guide','Table details, what to bring, and how to apply.']];
-$('#doc-list').innerHTML=DOCS.map(function(d){return '<button class="docp" type="button" data-pdf="'+d[0]+'" data-title="'+esc(d[1])+'"><span class="th"><img src="assets/img/docs/'+d[0]+'.png" alt="" loading="lazy"><i>Preview</i></span><span class="tx"><b>'+d[1]+'</b><small>'+d[2]+'</small><em>PDF &middot; opens a preview</em></span></button>'}).join('');
+$('#doc-list').innerHTML=DOCS.map(function(d){return '<div class="docp" style="cursor:default" data-pdf="'+d[0]+'" data-title="'+esc(d[1])+'"><span class="th"><img src="assets/img/docs/'+d[0]+'.png" alt="" loading="lazy"></span><span class="tx"><b>'+d[1]+'</b><small>'+d[2]+'</small><em>Preview only &middot; shared in person</em></span></div>'}).join('');
 (function(){
   var dlg=document.createElement('div');dlg.className='pv';dlg.hidden=true;dlg.setAttribute('role','dialog');dlg.setAttribute('aria-modal','true');dlg.setAttribute('aria-label','Document preview');
   dlg.innerHTML='<div class="pv-bg" data-x></div><div class="pv-box"><div class="pv-bar"><b id="pv-t"></b><span><a class="btn btn-red btn-sm" id="pv-dl" download>Download PDF</a><a class="btn btn-line btn-sm" id="pv-new" target="_blank" rel="noopener">Open in new tab</a><button class="btn btn-dark btn-sm" type="button" data-x>Close</button></span></div><iframe id="pv-f" title="Document preview"></iframe></div>';
@@ -131,7 +131,7 @@ $('#doc-list').innerHTML=DOCS.map(function(d){return '<button class="docp" type=
   function close(){dlg.hidden=true;document.getElementById('pv-f').src='about:blank';document.documentElement.classList.remove('pv-open');if(last)last.focus()}
   dlg.addEventListener('click',function(e){if(e.target.hasAttribute('data-x'))close()});
   document.addEventListener('keydown',function(e){if(!dlg.hidden&&e.key==='Escape')close()});
-  document.getElementById('doc-list').addEventListener('click',function(e){var b=e.target.closest('.docp');if(!b)return;last=b;var u='downloads/'+b.getAttribute('data-pdf')+'.pdf';
+  document.getElementById('doc-list').addEventListener('click',function(e){return;var b=e.target.closest('.docp');if(!b)return;last=b;var u='downloads/'+b.getAttribute('data-pdf')+'.pdf';
     document.getElementById('pv-t').textContent=b.getAttribute('data-title');document.getElementById('pv-dl').href=u;document.getElementById('pv-new').href=u;document.getElementById('pv-f').src=u+'#view=FitH';dlg.hidden=false;document.documentElement.classList.add('pv-open');dlg.querySelector('.btn-dark').focus()});
 })();
 })();
