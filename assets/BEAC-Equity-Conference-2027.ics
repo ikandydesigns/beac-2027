@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//BEAC//Equity Conference 2027//EN
+BEGIN:VEVENT
+UID:beac-equity-2027@beac
+DTSTAMP:20261128T000000Z
+DTSTART;VALUE=DATE:20270422
+DTEND;VALUE=DATE:20270424
+SUMMARY:BEAC Equity Conference 2027 (6th Annual)
+LOCATION:I Hotel and Conference Center\, 1900 S 1st St\, Champaign\, IL 61820
+DESCRIPTION:The 6th Annual BEAC Equity Conference. Details and updates at the conference website.
+END:VEVENT
+END:VCALENDAR

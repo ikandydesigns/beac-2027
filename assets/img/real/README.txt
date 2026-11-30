@@ -1,0 +1,1 @@
+Drop real photos here, named exactly like the concept image they replace (for example welcome-trio.jpg), then add the file name to manifest.json, e.g. ["welcome-trio.jpg"]. The site uses them automatically.

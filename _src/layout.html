@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title}}</title>
+<meta name="description" content="{{desc}}">
+<meta name="robots" content="{{robots}}">
+<meta name="theme-color" content="#011F24">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{title}}">
+<meta property="og:description" content="{{desc}}">
+<meta property="og:image" content="assets/img/logo/beac-2027-full.png">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/logo/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/img/logo/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/beac.css">
+<link rel="stylesheet" href="assets/css/program.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+{{proto}}
+<header class="hdr">
+  <div class="container hdr-in">
+    <a class="brand" href="index.html" aria-label="BEAC Equity Conference 2027 home"><img src="assets/img/logo/beac-2027-white.svg" alt="BEAC Equity Conference 2027, 6th Annual" width="56" height="54"></a>
+    <nav class="nav" aria-label="Primary">
+      <ul>
+        <li><a class="nl" href="agenda.html" data-n>The Two Days</a></li>
+        <li><a class="nl" href="speakers.html" data-n>Speakers</a></li>
+        <li><a class="nl" href="hotel-travel.html" data-n>Venue</a></li>
+        <li><a class="nl" href="forms.html" data-n>Forms</a></li>
+        <li><button class="nb{{cur_attend}}" aria-expanded="false" aria-controls="dd-a">Attend {{i:chev}}</button>
+          <ul class="dd" id="dd-a">
+            <li><a href="register.html" data-n>Register<small>Pricing, groups and purchase orders</small></a></li>
+            <li><a href="why-attend.html" data-n>Why Attend<small>What you take home, by role</small></a></li>
+            <li><a href="bring-your-team.html" data-n>Bring Your Team<small>Supervisor letter and cost worksheet</small></a></li>
+            <li><a href="know-before-you-go.html" data-n>Know Before You Go</a></li>
+            <li><a href="faq.html" data-n>FAQ</a></li>
+          </ul></li>
+        <li><a class="nl" href="become-a-presenter.html" data-n>Present</a></li>
+        <li><button class="nb{{cur_partner}}" aria-expanded="false" aria-controls="dd-s">Partner {{i:chev}}</button>
+          <ul class="dd" id="dd-s">
+            <li><a href="sponsor.html" data-n>Sponsor</a></li>
+            <li><a href="exhibit.html" data-n>Exhibit &amp; Vendor Tables</a></li>
+            <li><a href="program-ad.html" data-n>Program Book Ad</a></li>
+            <li><a href="volunteer.html" data-n>Volunteer</a></li>
+          </ul></li>
+        <li><button class="nb{{cur_more}}" aria-expanded="false" aria-controls="dd-m">More {{i:chev}}</button>
+          <ul class="dd" id="dd-m">
+            <li><a href="about.html" data-n>About BEAC</a></li>
+            <li><a href="previous-conference.html" data-n>Previous Conferences</a></li>
+            <li><a href="calendar.html" data-n>Key Dates</a></li>
+            <li><a href="forms.html" data-n>Forms Center<small>Every form in one place</small></a></li>
+            <li><a href="contact.html" data-n>Contact</a></li>
+          </ul></li>
+      </ul>
+    </nav>
+    <button class="btn btn-gold btn-sm" type="button" data-form="seat">Save my seat <span class="arr" aria-hidden="true">&rarr;</span></button>
+    <button class="mbtn" type="button" aria-expanded="false" aria-controls="mnav">Menu</button>
+  </div>
+</header>
+<div class="mnav" id="mnav">
+  <a href="index.html" data-n>Home</a>
+  <a href="agenda.html" data-n>The Two Days</a>
+  <a href="speakers.html" data-n>Speakers</a>
+  <a href="hotel-travel.html" data-n>Venue</a>
+  <a href="register.html" data-n>Register</a>
+  <a href="become-a-presenter.html" data-n>Present</a>
+  <a href="sponsor.html" data-n>Sponsor</a>
+  <small>More</small>
+  <div class="sub"><a href="why-attend.html" data-n>Why attend</a><a href="bring-your-team.html" data-n>Bring your team</a><a href="exhibit.html" data-n>Exhibit</a><a href="volunteer.html" data-n>Volunteer</a><a href="about.html" data-n>About BEAC</a><a href="faq.html" data-n>FAQ</a><a href="forms.html" data-n>Forms center</a><a href="contact.html" data-n>Contact</a></div>
+  <button class="btn btn-gold btn-lg" type="button" data-form="seat">Save my seat</button>
+</div>
+<main id="main">
+{{content}}
+</main>
+<div class="seatbar"><button class="btn btn-gold btn-lg" type="button" data-form="seat">Save my seat <span class="arr" aria-hidden="true">&rarr;</span></button></div>
+<footer class="ftr">
+  <div class="container">
+    <div class="ftr-big">Lead with <em>equity.</em><br>Be in the room.</div>
+    <div class="ftr-top">
+      <div><img src="assets/img/logo/beac-2027-white.svg" alt="BEAC Equity Conference 2027" width="140" height="135" style="width:140px;margin-bottom:14px"><p>The 6th Annual BEAC Equity Conference.<br>April 22&ndash;23, 2027<br>I Hotel and Conference Center, Champaign, Illinois</p><p><strong style="color:#fff">#BEACEquity2027</strong></p></div>
+      <div class="ftr-cols">
+        <div><h2>Attend</h2><ul><li><a href="agenda.html">The Two Days</a></li><li><a href="speakers.html">Speakers</a></li><li><a href="register.html">Register</a></li><li><a href="hotel-travel.html">Venue &amp; travel</a></li><li><a href="bring-your-team.html">Bring your team</a></li><li><a href="faq.html">FAQ</a></li></ul></div>
+        <div><h2>Get involved</h2><ul><li><a href="become-a-presenter.html">Present</a></li><li><a href="sponsor.html">Sponsor</a></li><li><a href="exhibit.html">Exhibit</a></li><li><a href="program-ad.html">Program ad</a></li><li><a href="volunteer.html">Volunteer</a></li><li><a href="forms.html">Forms center</a></li></ul></div>
+        <div><h2>BEAC</h2><ul><li><a href="about.html">About BEAC</a></li><li><a href="previous-conference.html">Previous conferences</a></li><li><a href="calendar.html">Key dates</a></li><li><a href="registration-policy.html">Registration policy</a></li><li><a href="w9.html">W-9 &amp; invoices</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+      </div>
+      <div><h2>Stay in the loop</h2><p>Speakers, registration and deadlines. No spam.</p><form class="mini" data-mini novalidate><label class="vh" for="ft-email">Email address</label><input id="ft-email" type="email" placeholder="you@school.org" autocomplete="email"><button class="btn btn-gold btn-sm" type="submit">Subscribe</button></form></div>
+    </div>
+    <div class="ftr-bot"><span>&copy; 2026 Black Educational Advocacy Coalition (BEAC)</span><span><a href="privacy-accessibility.html">Privacy &amp; Accessibility</a> &middot; <a href="registration-policy.html">Registration Policy</a></span></div>
+  </div>
+</footer>
+<script src="assets/js/forms.js"></script>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/program.js"></script>
+<script src="assets/js/beac.js"></script>
+</body>
+</html>
