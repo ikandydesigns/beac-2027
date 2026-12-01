@@ -211,3 +211,19 @@
 .mapbox iframe{width:100%;height:100%;border:0;display:block}
 .qa-i{text-decoration:none;color:inherit;display:block}.qa-i h3{margin-bottom:.2rem}.qa-i p{margin:0;color:var(--mute)}
 a.docp{text-decoration:none}.docs.lib{margin-top:1rem}
+
+/* pricing boxes (registration) */
+.pricegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:22px;margin-top:2.2rem;align-items:stretch}
+.pbox{position:relative;display:flex;flex-direction:column;gap:.55rem;background:#fff;border:2px solid rgba(1,57,55,.16);border-radius:24px;padding:30px 28px;box-shadow:0 10px 30px rgba(1,31,36,.07)}
+.pbox h3{font:900 1.9rem var(--f-disp);text-transform:uppercase;color:var(--teal-800);margin:0}
+.pbox .tag{font:800 .72rem var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.pbox .amt{font:900 4.6rem/1 var(--f-disp);color:var(--teal-800)}
+.pbox .amt.sm{font-size:2.6rem;padding:.55rem 0}
+.pbox .per{margin:-.3rem 0 .4rem;font-weight:700;opacity:.7}
+.pbox .checks{margin:.4rem 0 1rem}
+.pbox .btn{margin-top:auto;align-self:flex-start}
+.pbox.hot{background:var(--teal-800);border-color:var(--teal-800);color:#fff;box-shadow:0 24px 60px rgba(1,57,55,.34);transform:translateY(-6px)}
+.pbox.hot h3,.pbox.hot .amt{color:#fff}
+.pbox.hot .tag{color:var(--gold-b)}
+.pbox.hot .checks li{color:#fff}
+@media(max-width:700px){.pbox.hot{transform:none}}
