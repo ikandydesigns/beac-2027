@@ -28,44 +28,6 @@ var ROLES=['teacher|Classroom teacher|I want tools I can use Monday','coach|Inst
 
 /* ---------- the forms ---------- */
 var FORMS={
-register:{title:'Register',kicker:'2027 registration',intro:'Tell us who is coming and how you will pay. Under five minutes. Teams and purchase orders welcome.',submit:'Complete registration',
- steps:[
-  {t:'Who is registering?',f:[TILE('who','',['individual|Just me|One attendee','group|A team or district|Two or more attendees on one invoice'],{req:1})]},
-  {t:'Your details.',sub:'The person who receives the confirmation.',f:[NAME,EMAIL,TEL('phone','Phone',{half:1}),T('org','School, district, or organization',{req:1,ac:'organization'}),T('title','Your title',{half:1}),SEL('role','Your role',['teacher|Classroom teacher','coach|Instructional coach','school|School administrator','district|District leader','board|School board member','partner|Community or business partner','other|Something else'],{req:1,half:1})]},
-  {t:'Your registration rate.',sub:'Per person.',f:[
-    TILE('rate','',['early|Early bird, $250|Per person. The best price, while it lasts.','general|General, $300|Per person, once early bird ends.'],{req:1}),
-    SEL('size','How many people are attending?',['2-5|2 to 5','6-10|6 to 10','11-20|11 to 20','20+|More than 20'],{req:1,show:{n:'who',v:['group']}}),
-    TA('names','Attendee names and emails, one per line',{req:1,rows:4,show:{n:'who',v:['group']},hint:'Names print on badges, so spell them as they should appear.'})]},
-  {t:'Make it work for you.',f:[
-    SEL('meal','Meal preference',['none|No restrictions','veg|Vegetarian','vegan|Vegan','gf|Gluten-free','halal|Halal','kosher|Kosher','other|Other (tell us below)'],{half:1}),
-    TILE('cpdh','Professional learning credit',['yes|Yes, send me CPDH documentation|Up to 6 CPDHs','no|Not needed'],{half:1}),
-    TA('diet','Allergies or dietary details',{rows:2}),
-    TILE('access','Does anyone need an accessibility accommodation?',['no|No','yes|Yes'],{req:1}),
-    TA('accessdetail','What would help?',{req:1,rows:3,show:{n:'access',v:['yes']},hint:'Share only what you are comfortable sharing. We coordinate with the venue.'})]},
-  {t:'How will you pay?',f:[
-    TILE('pay','',['card|Credit card|We email a secure payment link','po|Purchase order|Your business office sends it','check|Check|Mail it to BEAC','invoice|Invoice me|W-9 available on request'],{req:1}),
-    T('po','Purchase order number',{half:1,show:{n:'pay',v:['po']}}),
-    EM('bizemail','Business office email',{half:1,show:{n:'pay',v:['po','invoice']}}),
-    TA('notes','Billing address or anything else we should know',{rows:2}),
-    f('consent','consent','BEAC may contact me about my registration and conference updates.',{req:1})]}],
- done:{t:'You are registered.',m:'Thanks, {name}. A confirmation and payment instructions are on their way by email. If anything is missing, a BEAC team member will follow up.',next:[['Get the supervisor letter','bring-your-team.html'],['Plan your trip','hotel-travel.html']]}},
-
-partner:{title:'Partner with us',kicker:'Sponsors, exhibitors and advertisers',intro:'Tell us what you have in mind. We match you to the right option and handle the rest, from invoice to logo placement.',submit:'Send to the team',
- steps:[
-  {t:'What would you like to do?',f:[MULTI('kind','Pick all that apply',['sponsor|Sponsor the conference|Levels from Bronze to Platinum','exhibit|Exhibit or vendor table|Meet educators and leaders','ad|Program book ad|Full, half or quarter page'],{req:1})]},
-  {t:'Who is partnering with us?',f:[T('org','Organization or business',{req:1,ac:'organization'}),NAME,T('title','Your title',{half:1}),EMAIL,TEL('phone','Phone',{half:1}),URL_('site','Website',{half:1})]},
-  {t:'A few details.',f:[
-    TILE('level','Sponsorship level you are curious about',['bronze|Bronze|Visibility and a booth','silver|Silver|Reception sponsor','gold|Gold|Keynote luncheon sponsor','platinum|Platinum|Premier partner','unsure|Not sure yet|Help me choose'],{req:1,show:{n:'kind',v:['sponsor']}}),
-    SEL('type','What best describes your table?',['materials|Curriculum or instructional materials','tech|Technology or software','pd|Professional development provider','consulting|Consulting or services','univ|University or nonprofit','other|Other'],{req:1,show:{n:'kind',v:['exhibit']}}),
-    TA('desc','What will you share at your table?',{rows:3,show:{n:'kind',v:['exhibit']},hint:'For the vendor directory. Short and specific.'}),
-    MULTI('needs','Table needs',['power|Electricity','wifi|Wi-Fi','space|Extra table space'],{show:{n:'kind',v:['exhibit']}}),
-    TILE('adsize','Ad size',['full|Full page','half|Half page','quarter|Quarter page','unsure|Not sure yet'],{req:1,show:{n:'kind',v:['ad']}}),
-    TILE('pay','Payment',['card|Card','check|Check','po|Purchase order'],{show:{n:'kind',v:['sponsor','exhibit','ad']}}),
-    FILE('logo','Logo or ad artwork (you can send it later)',{accept:'.eps,.svg,.pdf,.ai,.png,.jpg',hint:'Vector logos stay sharp at every size.'}),
-    TA('goals','What would you like to achieve?',{rows:3}),
-    f('consent','consent','BEAC may contact me about partnering.',{req:1})]}],
- done:{t:'Received.',m:'Thanks, {name}. A BEAC team member will reply soon to talk through options and next steps.',next:[['See sponsorship levels','sponsor.html#levels'],['Back to the site','index.html']]}},
-
 survey:{title:'Tell us how we did',kicker:'After the conference',intro:'Two minutes. Your answers shape next year, and we read every comment.',submit:'Send my feedback',
  steps:[
   {t:'Overall, how was it?',f:[TILE('overall','Rate the conference overall (10 = excellent)',['10|10','9|9','8|8','7|7','6|6','5|5','4|4','3|3','2|2','1|1'],{req:1}),TILE('recommend','How likely are you to recommend it to a colleague?',['yes|Definitely','probably|Probably','unsure|Not sure','no|Probably not'],{req:1})]},
@@ -108,7 +70,7 @@ proposal:{title:'Submit a session',kicker:'Call for presenters',intro:'About ten
   {t:'First, who are you?',f:[T('name','Full name (as it should appear in the program)',{req:1,half:1,ac:'name'}),T('cred','Credentials or title',{half:1}),T('org','Role and organization',{req:1}),EMAIL,TEL('phone','Phone',{half:1}),TA('bio','Brief bio',{req:1,words:[30,120],rows:4,hint:'About 50 words, in the third person.'})]},
   {t:'What will you teach?',f:[T('title','Session title',{req:1}),TA('desc','Session description',{req:1,words:[75,100],rows:6,hint:'Written to attendees: what happens in the room and what they take away.'}),T('o1','Learning objective 1',{req:1,hint:'By the end of this session, participants will be able to...'}),T('o2','Learning objective 2',{half:1}),T('o3','Learning objective 3',{half:1})]},
   {t:'Who is it for, and how will it run?',f:[TILE('format','Format',['breakout|Breakout presentation','workshop|Hands-on workshop or toolkit','panel|Panel','other|Other'],{req:1}),SEL('topic','Topic area',['inclusive|Inclusive teaching and AI','leadership|Equity-centered leadership','wellbeing|Educator wellbeing and burnout','restorative|Restorative practices and discipline','curriculum|Culturally responsive curriculum','community|Family and community partnership','policy|Policy and systems','other|Other'],{req:1,half:1,hint:'2027 topic areas to be confirmed.'}),SEL('level','Experience level',['new|New to this work','practicing|Practicing','advanced|Advanced','all|All levels'],{half:1}),MULTI('audience','Primary audience',['teachers|Classroom teachers','building|Building administrators','district|District leaders','all|All educators'],{req:1}),TA('co','Co-presenters (names and roles)',{rows:2})]},
-  {t:'One last thing.',f:[TILE('access','Do you need an accessibility accommodation to present?',['no|No','yes|Yes'],{half:1}),TA('accessdetail','What would help?',{rows:2,show:{n:'access',v:['yes']}}),f('consent','vol','I understand presenting is voluntary and unpaid.',{req:1}),f('consent','ok','My information is accurate and may be used to describe my session if accepted.',{req:1})]}],
+  {t:'One last thing.',f:[f('consent','vol','I understand presenting is voluntary and unpaid.',{req:1}),f('consent','ok','My information is accurate and may be used to describe my session if accepted.',{req:1})]}],
  done:{t:'Proposal received.',m:'Thank you, {name}. A confirmation will come by email. Dr. Young, Dr. Rice and the board reviewers read every proposal, and decisions go out by the date on the call-for-presenters page.',next:[['Meet past presenters','speakers.html#past'],['See the two days','agenda.html']]}},
 
 'presenter-info':{title:'About you',kicker:'Speaker Hub',intro:'One per presenter and co-presenter.',submit:'Submit my information',
@@ -163,7 +125,7 @@ volunteer:{title:'Volunteer',kicker:'The people behind the day',intro:'Show up e
  steps:[
   {t:'Where would you shine?',f:[MULTI('roles','Pick as many as you like',['desk|Registration and check-in|Welcome people at the desk','badges|Badges and materials|Setup the day before','rooms|Room host|Keep sessions on time','stage|Stage and screens|Slides, cues and timing','wayfinding|Wayfinding and support','care|Speaker and sponsor care','any|Wherever needed'],{req:1})]},
   {t:'When can you help?',f:[MULTI('when','Check all that apply',['wed|Wednesday, April 21 (setup)','thu|Thursday, April 22','fri|Friday, April 23'],{req:1})]},
-  {t:'How do we reach you?',f:[NAME,EMAIL,TEL('phone','Phone',{half:1}),T('org','School or organization',{half:1}),TA('exp','Anything we should know?',{rows:3}),TILE('access','Do you need an accessibility accommodation?',['no|No','yes|Yes'],{half:1}),TA('accessdetail','What would help?',{rows:2,show:{n:'access',v:['yes']}}),f('consent','consent','BEAC may contact me about volunteering.',{req:1})]}],
+  {t:'How do we reach you?',f:[NAME,EMAIL,TEL('phone','Phone',{half:1}),T('org','School or organization',{half:1}),TA('exp','Anything we should know?',{rows:3}),f('consent','consent','BEAC may contact me about volunteering.',{req:1})]}],
  done:{t:'Welcome to the team.',m:'Thank you, {name}. We will be in touch with next steps.',next:[['See the two days','agenda.html']]}},
 
 membership:{title:'BEAC membership',kicker:'Stay connected all year',intro:'The conference is two days. The community is all year.',submit:'Keep me posted',
@@ -174,8 +136,8 @@ membership:{title:'BEAC membership',kicker:'Stay connected all year',intro:'The 
 
 contact:{title:'Talk to us',kicker:'Contact',intro:'A real person on the team will reply.',submit:'Send message',
  steps:[
-  {t:'What is this about?',f:[TILE('topic','',['registration|Registration or purchase orders','paperwork|W-9, invoice or receipt','change|Change or transfer a registration','access|Accessibility','present|Presenting','partner|Sponsoring or exhibiting','volunteer|Volunteering','other|Something else'],{req:1})]},
-  {t:'Your message.',f:[NAME,EMAIL,T('org','School or organization',{ac:'organization'}),T('order','Order or confirmation number',{half:1,show:{n:'topic',v:['paperwork','change']}}),T('po','Purchase order number',{half:1,show:{n:'topic',v:['paperwork']}}),TA('msg','Your message',{req:1,rows:6,hint:'For a W-9 or invoice, tell us which documents you need.'}),f('consent','consent','BEAC may contact me about this message.',{req:1})]}],
+  {t:'What is this about?',f:[TILE('topic','',['registration|Registration or purchase orders','present|Presenting','sponsor|Sponsoring or exhibiting','volunteer|Volunteering','access|Accessibility','other|Something else'],{req:1})]},
+  {t:'Your message.',f:[NAME,EMAIL,T('org','School or organization',{ac:'organization'}),TA('msg','Your message',{req:1,rows:6}),f('consent','consent','BEAC may contact me about this message.',{req:1})]}],
  done:{t:'Message sent.',m:'Thanks, {name}. We will reply by email.',next:[['Read the FAQ','faq.html']]}},
 
 'manage-reg':{title:'Change my registration',kicker:'Manage your registration',intro:'Update details, transfer to a colleague, or get a copy of your receipt.',submit:'Send request',
@@ -207,8 +169,6 @@ window.BEAC_FORM_LIST=Object.keys(FORMS);
 window.BEAC_FORMS=FORMS;
 /* guide info for every form: minutes, who it is for, what to have ready, and whether it is private */
 var META={
- register:{t:5,g:'Attendees and districts',who:['attendee','district'],d:'Register yourself or your whole team. Rates, meals, accessibility and payment, in one place.',ready:['Your name and email','Team size and attendee names, if bringing a team','Purchase order details, if paying that way']},
- partner:{t:3,g:'Sponsors and exhibitors',who:['sponsor','exhibitor'],d:'Sponsor, exhibit or advertise. One form.',ready:['Your organization','What you would like to do','Logo or artwork, if you have it']},
  survey:{t:2,private:1,g:'After the conference',who:['attendee'],d:'A two-minute survey for attendees after the conference.',ready:['Nothing to prepare']},
  seat:{t:2,g:'Attendees and districts',who:['attendee','district','curious'],d:'Join the registration list. First in line when seats open, plus the early-bird alert.',ready:['Your name and email','A rough headcount if you are bringing a team']},
  interest:{t:1,g:'Community',who:['attendee','presenter','sponsor','volunteer','curious'],d:'One question that tailors the updates you receive.',ready:['Your email']},
